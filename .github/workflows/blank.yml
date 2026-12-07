@@ -13,13 +13,24 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Verify project structure
+      - name: Normalize filenames and verify structure
         run: |
-          find . -maxdepth 4 -not -path './.git*'
-          if [ ! -f "app/build.gradle.kts" ]; then
-            echo "ERROR: app/build.gradle.kts পাওয়া যায়নি! ফাইলটি app/ ফোল্ডারের ভেতরে থাকতে হবে।"
-            exit 1
-          fi
+          python3 - << 'EOF'
+          import shutil
+          from pathlib import Path
+
+          root = Path(".")
+          for f in list(root.rglob("*")):
+              if not f.is_file() or ".git" in f.parts:
+                  continue
+              clean_parts = [part.strip() for part in f.parts]
+              target = Path(*clean_parts)
+              if target != f:
+                  print(f"Fixing path: {repr(str(f))} -> {repr(str(target))}")
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.move(str(f), str(target))
+          EOF
+          test -f app/build.gradle.kts || (echo "ERROR: app/build.gradle.kts missing!" && exit 1)
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
