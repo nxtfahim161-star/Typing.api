@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_screen">#F5F7FB</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="primary">#3B5BDB</color>
+    <color name="primary_light">#EDF2FF</color>
+    <color name="text_primary">#1E293B</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="key_bg">#FFFFFF</color>
+    <color name="key_border">#CBD5E1</color>
+    <color name="key_active_bg">#3B5BDB</color>
+    <color name="keyboard_bg">#E2E8F0</color>
+</resources>

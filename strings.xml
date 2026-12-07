@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HumanType</string>
+    <string name="ime_name">HumanType Keyboard</string>
+    <string name="default_sample_text">হ্যালো! আমি আস্তে আস্তে মানুষের মতো টাইপ করছি।</string>
+</resources>
